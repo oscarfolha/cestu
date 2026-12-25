@@ -1,0 +1,12 @@
+node_modules
+.expo
+.claude
+android
+ios
+dist
+coverage
+assets
+playwright-report
+test-results
+*.md
+package-lock.json

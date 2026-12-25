@@ -1,0 +1,48 @@
+name: Release
+
+# Installable apps through EAS Build. Tag `v*` = store builds; by hand = pick one.
+# Needs the EXPO_TOKEN secret and `npx eas-cli init` once (README, "Instalar no telemóvel").
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      profile:
+        type: choice
+        options: [preview, development, production]
+        default: preview
+      platform:
+        type: choice
+        options: [android, ios, all]
+        default: android
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+    steps:
+      - name: Stop when EAS is not set up
+        if: env.EXPO_TOKEN == ''
+        run: |
+          echo "::error::EXPO_TOKEN secret is missing. See README, 'Instalar no telemóvel'."
+          exit 1
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - env:
+          PROFILE: ${{ inputs.profile || 'production' }}
+          PLATFORM: ${{ inputs.platform || 'all' }}
+        run: eas build --non-interactive --no-wait --profile "$PROFILE" --platform "$PLATFORM"

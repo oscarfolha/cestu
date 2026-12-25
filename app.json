@@ -1,0 +1,68 @@
+{
+  "expo": {
+    "name": "Cestu",
+    "slug": "cestu",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "cestu",
+    "userInterfaceStyle": "automatic",
+    "platforms": ["ios", "android", "web"],
+    "backgroundColor": "#0C0F14",
+    "ios": {
+      "bundleIdentifier": "com.cestu.app",
+      "supportsTablet": false,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.cestu.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#FFD02E",
+        "foregroundImage": "./assets/images/android-icon-foreground.png"
+      },
+      "allowBackup": false,
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ]
+    },
+    "web": {
+      "output": "single",
+      "bundler": "metro",
+      "favicon": "./assets/images/icon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-localization",
+      "expo-secure-store",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0C0F14",
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 96
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Cestu uses your location to find the nearest supermarkets. It stays on your phone."
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "The camera reads product barcodes.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}
