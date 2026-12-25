@@ -37,6 +37,12 @@ describe('selectUrls', () => {
     expect(selectUrls(urls, seen, 3)).toEqual([urls[2], urls[1], urls[0]]);
     expect(selectUrls(urls, seen, 1)).toEqual([urls[2]]);
   });
+  it('staples with a known price go before pages that never had one', () => {
+    const [noPrice, priced] = [url('manteiga-sem-preco-9'), url('manteiga-com-sal-3')];
+    const seen = new Map([[priced, { observedAt: '2026-12-25', type: 'butter' }]]);
+    expect(selectUrls([noPrice, priced], seen, 1)).toEqual([priced]);
+    expect(selectUrls([noPrice, priced], seen, 2)).toEqual([priced, noPrice]);
+  });
   it('reads the words of each URL style', () => {
     expect(slugWords('https://x/pt/a/creme-becel-450g/2803.html')).toBe('creme becel 450g');
     expect(slugWords('https://x/p/milbona-manteiga/p115')).toBe('milbona manteiga');

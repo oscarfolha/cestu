@@ -13,8 +13,9 @@ export function slugWords(url: string): string {
 
 /**
  * Which pages to read tonight, within the budget:
- * 1. every page known or likely to be an everyday staple (always fresh);
- * 2. the rest, longest unseen first, so the whole range rotates.
+ * 1. everyday staples that had a price before, so they stay fresh;
+ * 2. pages that look like staples but never gave a price (often sold out);
+ * 3. the rest, longest unseen first, so the whole range rotates.
  */
 export function selectUrls(
   urls: readonly string[],
@@ -22,13 +23,16 @@ export function selectUrls(
   budget: number,
 ): string[] {
   const unique = [...new Set(urls)];
-  const staples: string[] = [];
+  const known: string[] = [];
+  const likely: string[] = [];
   const rest: string[] = [];
   for (const url of unique) {
-    const staple = lastSeen.get(url)?.type ?? classify(slugWords(url));
-    (staple ? staples : rest).push(url);
+    const seen = lastSeen.get(url);
+    if (seen?.type) known.push(url);
+    else if (!seen && classify(slugWords(url))) likely.push(url);
+    else rest.push(url);
   }
   const age = (url: string) => lastSeen.get(url)?.observedAt ?? '';
   const oldestFirst = (a: string, b: string) => (age(a) < age(b) ? -1 : age(a) > age(b) ? 1 : 0);
-  return [...staples.sort(oldestFirst), ...rest.sort(oldestFirst)].slice(0, budget);
+  return [...known.sort(oldestFirst), ...likely, ...rest.sort(oldestFirst)].slice(0, budget);
 }

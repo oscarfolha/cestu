@@ -34,14 +34,11 @@ No separador **Lojas**, usa a tua localização ou escreve o concelho. Os botõe
 
 O Continente e a Mercadona não têm recolha automática. Abre um produto, toca em **Registar preço**, escolhe a loja e escreve o preço. Conta durante 30 dias.
 
-## Ligar a atualização diária
+## Atualização diária
 
-Os preços são recolhidos de madrugada. Para a app os receber:
+Os preços são recolhidos de madrugada e a app vai buscá-los quando a abres com internet. Em **Definições**, **Atualizar agora** força a atualização.
 
-1. No GitHub, cria um [token de acesso restrito](https://github.com/settings/personal-access-tokens/new) só para o repositório `cestu`, com a permissão **Contents: Read-only**.
-2. Na app, abre **Definições**, cola o token em **Token de leitura** e toca em **Atualizar agora**.
-
-Só tens de o fazer uma vez, até o token expirar. O token fica no porta-chaves do telemóvel.
+O **Token de leitura** é opcional: só é preciso se os preços estiverem num repositório privado do GitHub. Fica no porta-chaves do telemóvel.
 
 ## Mudar a língua
 

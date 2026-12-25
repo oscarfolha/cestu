@@ -4,4 +4,4 @@
 
 **Porquê.** É para uso próprio, os preços mudam uma vez por dia e o ficheiro cabe no telemóvel. Não há custos nem contas para gerir, e o histórico fica no Git.
 
-**Consequência.** Enquanto o repositório for privado, a app precisa de um token de leitura. Se passar a negócio, muda-se o endereço para um alojamento próprio, sem mexer no resto.
+**Consequência.** O repositório é público desde 2026-12-25, por escolha do dono e para ter Actions grátis, por isso a app lê os preços sem token. Se voltar a ser privado, a app precisa de um token de leitura. Se passar a negócio, muda-se o endereço para um alojamento próprio, sem mexer no resto.

@@ -22,7 +22,7 @@ export const en: Dictionary = {
   'feed.updated': 'Prices updated {when}',
   'feed.today': 'today at {time}',
   'feed.on': 'on {date}',
-  'feed.old': 'Prices are more than 2 days old. Open Settings to turn on the daily update.',
+  'feed.old': 'Prices are more than 2 days old. Tap “Update now” in Settings.',
 
   'search.title': 'What do you need?',
   'search.placeholder': 'Butter, milk, brand or barcode',

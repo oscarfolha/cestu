@@ -1,7 +1,7 @@
 /**
  * Nightly price collection.
  *
- *   npm run prices:collect -- [--budget 1200] [--previous file] [--out file]
+ *   npm run prices:collect -- [--budget 1600] [--previous file] [--out file]
  *                             [--chains pingodoce,lidl] [--smoke]
  *
  * --smoke reads 3 pages per chain and fails if any chain has no price. It is
@@ -81,7 +81,7 @@ async function collectChain(
 async function main() {
   const { values } = parseArgs({
     options: {
-      budget: { type: 'string', default: '1200' },
+      budget: { type: 'string', default: '1600' },
       previous: { type: 'string', default: 'assets/data/catalog.json' },
       out: { type: 'string', default: 'pipeline/out/catalog.json' },
       chains: { type: 'string' },

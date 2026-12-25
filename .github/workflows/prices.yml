@@ -12,7 +12,7 @@ on:
     inputs:
       budget:
         description: Pages per supermarket
-        default: '1200'
+        default: '1600'
   # Live check when the collection code changes: 3 products per supermarket.
   pull_request:
     paths: ['pipeline/**', '.github/workflows/prices.yml']
@@ -42,7 +42,7 @@ jobs:
   collect:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 70
     permissions:
       contents: write
       issues: write
@@ -71,7 +71,7 @@ jobs:
       - name: Collect
         if: steps.last.outputs.done != 'true'
         env:
-          BUDGET: ${{ inputs.budget || '1200' }}
+          BUDGET: ${{ inputs.budget || '1600' }}
         run: npm run prices:collect -- --budget "$BUDGET" --previous pipeline/out/previous.json --out pipeline/out/catalog.json
       - name: Publish to the catalog branch
         if: steps.last.outputs.done != 'true'

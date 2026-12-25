@@ -6,7 +6,7 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 import type { GeoPoint } from '@/domain/types';
 import { DEFAULT_LOCALE, LOCALES, type Locale } from '@/i18n/locales';
 
-/** Where the nightly workflow leaves the prices. Private repo: needs a read token. */
+/** Where the nightly workflow leaves the prices. A private repo would need a read token. */
 export const DEFAULT_FEED_URL =
   process.env.EXPO_PUBLIC_CATALOG_URL ??
   'https://api.github.com/repos/oscarfolha/cestu/contents/catalog.json?ref=catalog';

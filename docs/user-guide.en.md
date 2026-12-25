@@ -34,14 +34,11 @@ In the **Stores** tab, use your location or type your municipality. **Google Map
 
 Continente and Mercadona have no automatic collection. Open a product, tap **Add a price**, pick the store and type the price. It counts for 30 days.
 
-## Turn on the daily update
+## Daily update
 
-Prices are collected overnight. For the app to receive them:
+Prices are collected overnight and the app fetches them when you open it online. In **Settings**, **Update now** forces an update.
 
-1. On GitHub, create a [fine-grained token](https://github.com/settings/personal-access-tokens/new) for the `cestu` repository only, with **Contents: Read-only**.
-2. In the app, open **Settings**, paste it in **Read token** and tap **Update now**.
-
-You do this once, until the token expires. It is kept in the phone's keychain.
+The **Read token** is optional: it is only needed when the prices are in a private GitHub repository. It is kept in the phone's keychain.
 
 ## Change the language
 

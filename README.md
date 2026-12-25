@@ -23,7 +23,7 @@ npm install
 npm run mobile
 ```
 
-Lê o código QR com a app Expo Go. A app já traz preços; para os receber todos os dias, segue ["Ligar a atualização diária"](docs/user-guide.md#ligar-a-atualização-diária).
+Lê o código QR com a app Expo Go. A app já traz preços e [atualiza-os todos os dias](docs/user-guide.md#atualização-diária).
 
 ## Instalar no telemóvel
 
@@ -57,4 +57,4 @@ Na primeira vez, corre `npx playwright install chromium`.
 
 ## Antes de um lançamento público
 
-Os termos dos sites e os direitos sobre as bases de dados têm de ser vistos por um jurista. O repositório é privado por isso. Dados do OpenStreetMap e do Open Prices: licença ODbL, com atribuição.
+Os termos dos sites e os direitos sobre as bases de dados têm de ser vistos por um jurista. Isso inclui os preços recolhidos que este repositório público mostra. Dados do OpenStreetMap e do Open Prices: licença ODbL, com atribuição.

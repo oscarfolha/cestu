@@ -21,7 +21,7 @@ export const pt = {
   'feed.updated': 'Preços atualizados {when}',
   'feed.today': 'hoje às {time}',
   'feed.on': 'a {date}',
-  'feed.old': 'Os preços têm mais de 2 dias. Vê as Definições para ligar a atualização diária.',
+  'feed.old': 'Os preços têm mais de 2 dias. Toca em “Atualizar agora” nas Definições.',
 
   'search.title': 'O que precisas?',
   'search.placeholder': 'Manteiga, leite, marca ou código',
