@@ -1,6 +1,10 @@
 # Cestu: desenho da app
 
-Data: 2026-12-25. Estado: **por aprovar**.
+Data: 2026-12-25. Estado: **aprovado com alterações**.
+
+> **Alterações pedidas pelo Óscar:** é uma app móvel, na linha da eat-train-sleep-repeat, e o primeiro PR traz todas as funcionalidades.
+>
+> **Consequências:** Expo e React Native em vez de Next.js; um ficheiro diário de preços em vez de Postgres e Vercel (decisão 1). Não há mapa embutido: a lista de lojas abre o Google Maps ou o Waze. O Continente não é contornado (decisão 2). Onde este texto e `docs/architecture.md` diferirem, vale a arquitetura.
 
 ## Objetivo
 

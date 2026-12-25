@@ -1,0 +1,102 @@
+name: Prices
+
+# Collects prices before the shops open and leaves them in the `catalog` branch,
+# where the app reads them. GitHub runs schedules in UTC and often late, so the
+# first run has hours of margin before 08:00 in Lisbon (07:00 UTC in summer).
+# The second run only works when the first one did not finish.
+on:
+  schedule:
+    - cron: '17 3 * * *'
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+    inputs:
+      budget:
+        description: Pages per supermarket
+        default: '1200'
+  # Live check when the collection code changes: 3 products per supermarket.
+  pull_request:
+    paths: ['pipeline/**', '.github/workflows/prices.yml']
+
+concurrency:
+  group: prices-${{ github.event.pull_request.number || 'nightly' }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Supermarket sites still readable
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run prices:collect -- --smoke
+
+  collect:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Get the last prices
+        id: last
+        run: |
+          mkdir -p pipeline/out
+          if git fetch --depth 1 origin catalog 2>/dev/null; then
+            git show FETCH_HEAD:catalog.json > pipeline/out/previous.json
+          else
+            cp assets/data/catalog.json pipeline/out/previous.json
+          fi
+          day=$(node -p "JSON.parse(require('fs').readFileSync('pipeline/out/previous.json')).generatedAt.slice(0, 10)")
+          if [ "${{ github.event_name }}" = schedule ] && [ "$day" = "$(date -u +%F)" ]; then
+            echo "done=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-node@v4
+        if: steps.last.outputs.done != 'true'
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+        if: steps.last.outputs.done != 'true'
+      - name: Collect
+        if: steps.last.outputs.done != 'true'
+        env:
+          BUDGET: ${{ inputs.budget || '1200' }}
+        run: npm run prices:collect -- --budget "$BUDGET" --previous pipeline/out/previous.json --out pipeline/out/catalog.json
+      - name: Publish to the catalog branch
+        if: steps.last.outputs.done != 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          work=$(mktemp -d)
+          if git fetch --depth 1 origin catalog 2>/dev/null; then
+            git worktree add "$work/catalog" FETCH_HEAD
+          else
+            git worktree add --detach "$work/catalog"
+            git -C "$work/catalog" checkout --orphan catalog
+            git -C "$work/catalog" rm -rfq .
+          fi
+          cp pipeline/out/catalog.json "$work/catalog/catalog.json"
+          git -C "$work/catalog" add catalog.json
+          git -C "$work/catalog" commit -qm "prices: $(date -u +%F)"
+          git -C "$work/catalog" push origin HEAD:refs/heads/catalog
+      - name: Open an issue when a supermarket failed
+        if: steps.last.outputs.done != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          file=pipeline/out/catalog.json.problems.txt
+          [ -s "$file" ] || exit 0
+          open=$(gh issue list --state open --search 'in:title "Recolha de preços falhou"' --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then gh issue comment "$open" --body-file "$file"
+          else gh issue create --title "Recolha de preços falhou" --body-file "$file"; fi
