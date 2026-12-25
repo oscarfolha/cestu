@@ -98,7 +98,7 @@ export const pt = {
   'stores.locate': 'Usar a minha localização',
   'stores.place': 'Ou escreve o concelho',
   'stores.near': 'Perto de {place}',
-  'stores.myLocation': 'da tua localização',
+  'stores.nearMe': 'Perto da tua localização',
   'stores.change': 'Mudar',
   'stores.denied': 'Sem acesso à localização. Escreve o concelho em baixo.',
   'stores.maps': 'Google Maps',

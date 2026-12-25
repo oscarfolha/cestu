@@ -98,7 +98,7 @@ export const en: Dictionary = {
   'stores.locate': 'Use my location',
   'stores.place': 'Or type your municipality',
   'stores.near': 'Near {place}',
-  'stores.myLocation': 'your location',
+  'stores.nearMe': 'Near your location',
   'stores.change': 'Change',
   'stores.denied': 'No access to your location. Type your municipality below.',
   'stores.maps': 'Google Maps',

@@ -95,7 +95,7 @@ export default function StoresScreen() {
     <Screen title={t('stores.title')} contentContainerStyle={styles.content}>
       <View style={styles.row}>
         <Text tone="muted" style={styles.flex} testID="stores-near">
-          {t('stores.near', { place: place.name ?? t('stores.myLocation') })}
+          {place.name ? t('stores.near', { place: place.name }) : t('stores.nearMe')}
         </Text>
         <Button
           size="sm"

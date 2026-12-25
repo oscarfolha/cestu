@@ -5,7 +5,7 @@ test.use({ geolocation: { latitude: 38.7369, longitude: -9.1427 }, permissions: 
 test('lojas perto de mim, com Google Maps e Waze', async ({ app, context }) => {
   await tab(app, 'Lojas');
   await app.getByTestId('stores-locate').click();
-  await expect(app.getByTestId('stores-near')).toContainText('da tua localização');
+  await expect(app.getByTestId('stores-near')).toHaveText('Perto da tua localização');
   await expect(app.getByTestId('store-0')).toContainText(/cerca de \d+(,\d)? km/);
   for (const [button, url] of [
     ['store-0-maps', /google\.com\/maps\/dir\/\?api=1&destination=3\d\.\d+,-\d/],
